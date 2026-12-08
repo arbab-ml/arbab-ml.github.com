@@ -1,25 +1,46 @@
-# Muhammad Arbab's Personal Website
+# Muhammad Arbab Arshad's Personal Website
 
-Personal academic website: https://arbab-ml.github.io
+Personal academic website: https://arbabarshad.com
 
-Based on [Jon Barron's website template](https://jonbarron.info/).
+The site is based on [Jon Barron's website template](https://jonbarron.info/). The live branch is `minimall-website` (GitHub Pages source). The `CNAME` file sets the custom domain.
+
+## Theme and shared navigation
+
+- The theme matches the podcast site, https://podcast.arbabarshad.com. It uses a white page, IBM Plex Sans (Google Fonts), and one 720 px column.
+- All styles are in `stylesheet.css`. Do not add inline colors, gradients, colored boxes, or emojis.
+- Every page has the same top bar as the podcast site. The order is: Arbab, Podcast, Blog on the left, and LinkedIn, Contact on the right.
+- If you change the top bar, change it on both sites. The podcast site is in `../podcast-site/index.html`.
+- "Contact" links to `/#contact`, the links row under the intro on the home page.
+- Links to pages of this site start with `/` (for example `/blog/`). Links to the other site use full `https://` URLs.
+
+## Preview
+
+Run a local server from the repository folder:
+
+```bash
+python -m http.server 8766
+```
+
+Then open http://127.0.0.1:8766/. Check each changed page at desktop width and at 375 px width. The page must not scroll sideways.
 
 ## Project Structure
 
 ```
 arbab-ml.github.com/
-├── index.html          # Main homepage
-├── stylesheet.css      # Site styling
-├── CNAME              # Custom domain config
-├── images-me/         # Personal images
-├── data-me/           # Personal data
+├── index.html          # Home page: intro, highlights, experience, honors, publications, blog
+├── stylesheet.css      # All styles (theme shared with the podcast site)
+├── CNAME               # Custom domain (arbabarshad.com)
+├── images/favicon/     # Favicon
+├── images-me/          # Photo, logos, and publication thumbnails
+├── data-me/            # Resume and posters (PDF)
 ├── blog/
-│   ├── index.html     # Blog listing page
-│   ├── images/        # Blog images
+│   ├── index.html      # Blog listing page
+│   ├── images/         # Blog images
 │   └── posts/
 │       ├── template.html  # Template for new posts
 │       └── *.html         # Individual blog posts
-└── README.md          # This file
+├── index-barron.html, data/, mipnerf*/, zipnerf/   # Original template files, not used
+└── README.md           # This file
 ```
 
 ## Creating a New Blog Post
@@ -31,28 +52,21 @@ arbab-ml.github.com/
 
 2. **Edit your new post (`your-new-post-name.html`):**
    - **Metadata (HTML Head):**
-     - Update `<title>[POST TITLE] - Muhammad Arbab</title>`
+     - Update `<title>[POST TITLE] | Muhammad Arbab Arshad</title>`
      - Update `<meta name="description" content="[POST DESCRIPTION]">`
    - **Post Header (HTML Body):**
-     - Update `<h1 class="post-title">[POST TITLE]</h1>`
+     - Update `<h1>[POST TITLE]</h1>`
      - Update `<time>[DATE - Month DD, YYYY]</time> · [READING TIME] min read`
    - **Markdown Content:**
      - Locate `<script type="text/markdown" id="markdown-source">`
-     - Write your blog post in Markdown inside this tag
-   - **Filename in URL:**
-     - Update `Current page: /blog/posts/[FILENAME].html` at the bottom
+     - Write your blog post in Markdown inside this tag, after the `---` line
 
-3. **Add your post to the blog index (`blog/index.html`):**
+3. **Add your post to the blog index (`blog/index.html`), newest first:**
    ```html
-   <div class="blog-post-item">
-     <div class="post-date">Month DD, YYYY</div>
-     <h2 class="post-title">
-       <a href="posts/your-new-post-name.html">Your Post Title</a>
-     </h2>
-     <p class="post-excerpt">
-       A brief description of your post...
-     </p>
-     <a href="posts/your-new-post-name.html" class="read-more">Read more →</a>
+   <div class="post-item">
+     <p class="meta">Month DD, YYYY</p>
+     <h2><a href="posts/your-new-post-name.html">Your Post Title</a></h2>
+     <p>A brief description of your post.</p>
    </div>
    ```
 
@@ -62,7 +76,8 @@ arbab-ml.github.com/
 
 ## Style Guidelines
 
-- Keep the design minimalistic and consistent
+- Keep the design plain and the same as the podcast site
+- Use one h1 on each page, and alt text on each image
 - Use proper heading hierarchy (h1 for title, h2 for sections, h3 for subsections)
 - Include reading time estimates (~200-250 words per minute)
 - Add meta descriptions for SEO (150-160 characters)

@@ -86,6 +86,8 @@ figcaption { color: var(--muted); font-size: 15px; text-align: center; margin-to
   .about { grid-template-columns: 1fr; }
   .about img { max-width: 260px; justify-self: center; }
 }
+.button { display: inline-block; background: var(--link); color: #fff; text-decoration: none; padding: 12px 24px; border-radius: 6px; font-weight: 500; }
+.button:hover { filter: brightness(1.1); }
 footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; text-align: center; padding: 20px 0 32px; }
 </style>
 </head>
@@ -114,7 +116,7 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px
   <ol>
     <li>We record in person only, in my home studio in Palo Alto.</li>
     <li>An episode is about one hour long.</li>
-    <li>I record on weekday evenings from 7&nbsp;pm, or on weekends.</li>
+    <li>Recording times: weekdays at 7:15&nbsp;pm or 9&nbsp;pm, and weekends at 10&nbsp;am, 2&nbsp;pm or 7:15&nbsp;pm (Pacific time).</li>
     <li>Before I publish an episode, I ask you.</li>
     <li>We talk about you and your ideas. We do not talk about company secrets.</li>
   </ol>
@@ -135,8 +137,9 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px
   </div>
 
   <h2 id="contact">Contact</h2>
-  <!-- BOOKING LINK: when the booking page exists, add the link here and keep email and LinkedIn as other options -->
-  <p class="center">If you want to be a guest, email me at <a href="mailto:podcast@arbabarshad.com">podcast@arbabarshad.com</a>.</p>
+  <!-- BOOKING LINK: Google Calendar appointment schedule on podcast@arbabarshad.com -->
+  <p class="center"><a class="button" href="https://calendar.app.google/MQyt6Boe3B5gkoUR6">Pick a recording time</a></p>
+  <p class="center">After you book, I email you the address. If you have a question, email me at <a href="mailto:podcast@arbabarshad.com">podcast@arbabarshad.com</a>.</p>
   <p class="center">You can also send me a message on <a href="https://www.linkedin.com/in/arbab-arshad/">LinkedIn</a>.</p>
 
 </main>

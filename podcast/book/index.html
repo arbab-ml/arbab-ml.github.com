@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a recording · After Hours with Arbab</title>
+<meta name="description" content="Pick a time to record an episode of After Hours with Arbab, in person in Palo Alto.">
+<link rel="canonical" href="https://arbabarshad.com/podcast/book/">
+<link rel="icon" href="../images/favicon.png">
+<meta property="og:title" content="Book a recording · After Hours with Arbab">
+<meta property="og:description" content="Pick a time to record an episode, in person in Palo Alto.">
+<meta property="og:image" content="https://arbabarshad.com/podcast/images/og.jpg">
+<meta property="og:url" content="https://arbabarshad.com/podcast/book/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* Same theme as /podcast/. One column: title, one line of facts, three steps, the booking calendar, a fallback line. */
+:root {
+  --paper: #ffffff;
+  --bar: #f2f2f0;
+  --ink: #1c1c1c;
+  --muted: #666;
+  --line: #e2e2df;
+  --link: #1f5f8b;
+  --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 18px;
+  line-height: 1.65;
+}
+a { color: var(--link); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+nav { background: var(--bar); border-bottom: 1px solid var(--line); font-size: 15px; }
+nav .wrap { display: flex; flex-wrap: wrap; gap: 6px 22px; padding-top: 12px; padding-bottom: 12px; }
+nav a { color: var(--ink); text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+nav .right { margin-left: auto; display: flex; gap: 22px; }
+main { padding-top: 48px; padding-bottom: 72px; }
+h1 {
+  font-weight: 400;
+  font-size: clamp(32px, 6vw, 44px);
+  line-height: 1.15;
+  text-align: center;
+  margin: 0 0 12px;
+}
+p { margin: 0 0 18px; }
+.facts { color: var(--muted); text-align: center; font-size: 16px; margin-bottom: 32px; }
+.steps { list-style: none; padding: 0; margin: 0 0 32px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.steps li { border-top: 1px solid var(--line); padding-top: 12px; font-size: 16px; line-height: 1.5; }
+.steps b { display: block; font-weight: 500; color: var(--muted); font-size: 14px; margin-bottom: 4px; }
+/* On a phone the steps are three short lines, so the calendar starts higher on the screen. */
+@media (max-width: 560px) {
+  .facts { margin-bottom: 24px; }
+  .steps { grid-template-columns: 1fr; gap: 6px; margin-bottom: 24px; }
+  .steps li { border-top: 0; padding-top: 0; }
+  .steps b { display: inline; font-size: 16px; margin-right: 8px; }
+}
+/* The calendar gets a wider column than the text, so Google shows the month and the times side by side. Google draws its own frame, so the iframe has none. */
+.booking { position: relative; max-width: 960px; margin: 0 auto; padding: 0 12px; }
+/* Shows while Google loads the calendar. The iframe removes it when it has loaded. */
+.booking .loading { position: absolute; top: 64px; left: 0; right: 0; margin: 0; text-align: center; color: var(--muted); font-size: 16px; }
+.booking iframe { position: relative; display: block; width: 100%; height: 680px; border: 0; background: transparent; }
+@media (max-width: 720px) {
+  .booking { padding: 0; }
+  .booking iframe { height: 1240px; }
+}
+.after { margin-top: 28px; text-align: center; color: var(--muted); font-size: 16px; }
+footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; text-align: center; padding: 20px 0 32px; }
+</style>
+</head>
+<body>
+
+<nav aria-label="Site">
+  <div class="wrap">
+    <a href="/">Arbab</a>
+    <a href="/podcast/" aria-current="page">Podcast</a>
+    <div class="right">
+      <a href="https://www.linkedin.com/in/arbab-arshad/">LinkedIn</a>
+      <a href="/podcast/#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+    <h1>Book a recording</h1>
+    <p class="facts">In person in Palo Alto &middot; about 1.5 hours</p>
+
+    <ol class="steps">
+      <li><b>1</b>Pick a day and a time in the calendar.</li>
+      <li><b>2</b>Enter your name and email. You get a calendar invite.</li>
+      <li><b>3</b>I email you the address of the studio.</li>
+    </ol>
+  </div>
+
+  <!-- BOOKING CALENDAR: Google Calendar appointment schedule on podcast@arbabarshad.com. Times and length are set in Google Calendar, not here. -->
+  <div class="booking">
+    <p class="loading" id="loading">Loading the calendar&hellip;</p>
+    <iframe onload="document.getElementById('loading').remove()" src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0ffqpVU_wxFgkK1dELCNte6sScFFz-JPg0n5IieqyjuJj5UwnEeLiWfoz7bFX5jjo_cooMUKrQ?gv=true" title="Booking calendar for After Hours with Arbab" loading="lazy"></iframe>
+  </div>
+
+  <div class="wrap">
+    <p class="after">No time works for you? Email me at <a href="mailto:podcast@arbabarshad.com">podcast@arbabarshad.com</a>.<br>
+    If the calendar does not show, <a href="https://calendar.app.google/MQyt6Boe3B5gkoUR6">open it on Google Calendar</a>.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">A personal project. Views are my own, not my employer's.</div>
+</footer>
+
+</body>
+</html>

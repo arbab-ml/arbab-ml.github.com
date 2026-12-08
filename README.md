@@ -10,6 +10,7 @@ The site is based on [Jon Barron's website template](https://jonbarron.info/). T
 - All styles are in `stylesheet.css`. Do not add inline colors, gradients, colored boxes, or emojis.
 - Every page has the same top bar as the podcast site. The order is: Arbab, Podcast, Blog on the left, and LinkedIn, Contact on the right.
 - The podcast page is in `podcast/index.html` in this repository. It has its own styles in the page. If you change the top bar, change it there too.
+- The booking page is in `podcast/book/index.html`. It embeds the Google Calendar booking page of podcast@arbabarshad.com. Set the times, the length and the description in Google Calendar, not in the page. If you change the top bar, change it there too.
 - "Contact" links to `/#contact`, the links row under the intro on the home page.
 - Links to pages of this site start with `/` (for example `/blog/`). Links to the other site use full `https://` URLs.
 
@@ -37,6 +38,9 @@ arbab-ml.github.com/
 ├── images/favicon/     # Favicon
 ├── images-me/          # Photo, logos, and publication thumbnails
 ├── data-me/            # Posters (PDF)
+├── podcast/
+│   ├── index.html      # Podcast page (own styles)
+│   └── book/index.html # Booking page (embeds the Google Calendar booking page)
 ├── blog/
 │   ├── index.html      # Blog listing page
 │   ├── images/         # Blog images

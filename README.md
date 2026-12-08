@@ -98,3 +98,7 @@ arbab-ml.github.com/
 - Blog posts use Markdown rendered client-side via `Marked.js`
 - No build step required - just edit HTML files directly
 - Test navigation links before publishing
+
+## Blog (disabled)
+
+The blog is off for now (2026-12-07). Its files are in `../blog-archive/blog/`, outside this repository. To turn it on again, move the `blog` folder back here, and add the "Blog" link to the top bar of each page and to the links row (see the BLOG comment in `index.html`).

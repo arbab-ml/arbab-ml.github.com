@@ -23,6 +23,10 @@ python -m http.server 8766
 
 Then open http://127.0.0.1:8766/. Check each changed page at desktop width and at 375 px width. The page must not scroll sideways.
 
+## Resume (turned off)
+
+The resume is not published at this time. The PDF is not tracked in git. A local copy is in `../resume-archive/resume.pdf`, outside the repository. To publish it again, copy it to `data-me/resume.pdf`, add it to git, and restore the link at the `RESUME` comment in the links row of `index.html`.
+
 ## Project Structure
 
 ```
@@ -32,7 +36,7 @@ arbab-ml.github.com/
 ├── CNAME               # Custom domain (arbabarshad.com)
 ├── images/favicon/     # Favicon
 ├── images-me/          # Photo, logos, and publication thumbnails
-├── data-me/            # Resume and posters (PDF)
+├── data-me/            # Posters (PDF)
 ├── blog/
 │   ├── index.html      # Blog listing page
 │   ├── images/         # Blog images

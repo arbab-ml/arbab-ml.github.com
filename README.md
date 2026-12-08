@@ -6,10 +6,10 @@ The site is based on [Jon Barron's website template](https://jonbarron.info/). T
 
 ## Theme and shared navigation
 
-- The theme matches the podcast site, https://podcast.arbabarshad.com. It uses a white page, IBM Plex Sans (Google Fonts), and one 720 px column.
+- The theme matches the podcast site, https://arbabarshad.com/podcast/. It uses a white page, IBM Plex Sans (Google Fonts), and one 720 px column.
 - All styles are in `stylesheet.css`. Do not add inline colors, gradients, colored boxes, or emojis.
 - Every page has the same top bar as the podcast site. The order is: Arbab, Podcast, Blog on the left, and LinkedIn, Contact on the right.
-- If you change the top bar, change it on both sites. The podcast site is in `../podcast-site/index.html`.
+- The podcast page is in `podcast/index.html` in this repository. It has its own styles in the page. If you change the top bar, change it there too.
 - "Contact" links to `/#contact`, the links row under the intro on the home page.
 - Links to pages of this site start with `/` (for example `/blog/`). Links to the other site use full `https://` URLs.
 

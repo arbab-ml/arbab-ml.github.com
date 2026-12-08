@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- SHOW NAME: if the name changes, update <title>, og:title, twitter:title and the h1 -->
+<title>After Hours with Arbab</title>
+<meta name="description" content="A podcast with people who build things. We record in person, in a home studio in Palo Alto.">
+<link rel="canonical" href="https://arbabarshad.com/podcast/">
+<link rel="icon" href="images/favicon.png">
+<meta property="og:title" content="After Hours with Arbab">
+<meta property="og:description" content="A podcast with people who build things. We record in person, in a home studio in Palo Alto.">
+<meta property="og:image" content="https://arbabarshad.com/podcast/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The podcast studio: two microphones at a white table in front of a stone wall.">
+<meta property="og:url" content="https://arbabarshad.com/podcast/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="After Hours with Arbab">
+<meta name="twitter:description" content="A podcast with people who build things. We record in person, in a home studio in Palo Alto.">
+<meta name="twitter:image" content="https://arbabarshad.com/podcast/images/og.jpg">
+<meta name="twitter:image:alt" content="The podcast studio: two microphones at a white table in front of a stone wall.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: plain, text-first single column. Top bar, title, one paragraph, a numbered list, the studio photo, about, contact. */
+:root {
+  --paper: #ffffff;
+  --bar: #f2f2f0;
+  --ink: #1c1c1c;
+  --muted: #666;
+  --line: #e2e2df;
+  --link: #1f5f8b;
+  --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 18px;
+  line-height: 1.65;
+}
+a { color: var(--link); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+nav { background: var(--bar); border-bottom: 1px solid var(--line); font-size: 15px; }
+nav .wrap { display: flex; flex-wrap: wrap; gap: 6px 22px; padding-top: 12px; padding-bottom: 12px; }
+nav a { color: var(--ink); text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+nav .right { margin-left: auto; display: flex; gap: 22px; }
+main.wrap { padding-top: 48px; padding-bottom: 72px; }
+h1 {
+  font-weight: 400;
+  font-size: clamp(32px, 6vw, 44px);
+  line-height: 1.15;
+  text-align: center;
+  margin: 0 0 28px;
+}
+h2 {
+  font-weight: 400;
+  font-size: 26px;
+  text-align: center;
+  margin: 56px 0 20px;
+  scroll-margin-top: 24px;
+}
+p { margin: 0 0 18px; }
+.now {
+  border-left: 3px solid var(--link);
+  padding: 4px 0 4px 16px;
+  color: var(--muted);
+}
+.center { text-align: center; }
+ol { padding-left: 1.4em; margin: 0 0 18px; }
+ol li { margin-bottom: 8px; }
+figure { margin: 0; }
+figure img { width: 100%; height: auto; display: block; border-radius: 4px; }
+figcaption { color: var(--muted); font-size: 15px; text-align: center; margin-top: 10px; }
+.about { display: grid; grid-template-columns: 200px 1fr; gap: 28px; align-items: start; }
+.about img { width: 100%; height: auto; display: block; border-radius: 4px; }
+@media (max-width: 560px) {
+  .about { grid-template-columns: 1fr; }
+  .about img { max-width: 260px; justify-self: center; }
+}
+footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; text-align: center; padding: 20px 0 32px; }
+</style>
+</head>
+<body>
+
+<nav aria-label="Site">
+  <div class="wrap">
+    <a href="/">Arbab</a>
+    <a href="/podcast/" aria-current="page">Podcast</a>
+    <a href="/blog/">Blog</a>
+    <div class="right">
+      <a href="https://www.linkedin.com/in/arbab-arshad/">LinkedIn</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <h1>After Hours with Arbab</h1>
+
+  <p>In this podcast, I talk with people who build things. Some people build companies or tools. Some people do research, make art, or build a practice. We talk about their work, what they learned from failure, and the ideas that are important to them.</p>
+
+  <p class="now">Now: I am recording a few practice episodes. I do not publish practice episodes.</p>
+
+  <h2>For guests</h2>
+  <ol>
+    <li>We record in person only, in my home studio in Palo Alto.</li>
+    <li>An episode is about one hour long.</li>
+    <li>I record on weekday evenings from 7&nbsp;pm, or on weekends.</li>
+    <li>Before I publish an episode, I ask you.</li>
+    <li>We talk about you and your ideas. We do not talk about company secrets.</li>
+  </ol>
+
+  <h2>The studio</h2>
+  <figure>
+    <img src="images/studio.jpg" width="2400" height="1600" alt="The studio, seen from behind the camera. Two microphones are on a white table in front of a stone wall. A monitor shows the live picture from the camera.">
+    <figcaption>The view from behind the camera.</figcaption>
+  </figure>
+
+  <h2>About me</h2>
+  <div class="about">
+    <img src="images/host.jpg" width="1000" height="1250" loading="lazy" alt="Arbab at his microphone in the studio.">
+    <div>
+      <p>I am Arbab. I am an engineer. I have a PhD in computer science, with a focus on AI. I like to build things and learn from failure. I also like to talk with people who think deeply about their work.</p>
+      <p><a href="https://arbabarshad.com">arbabarshad.com</a> &middot; <a href="https://www.linkedin.com/in/arbab-arshad/">LinkedIn</a></p>
+    </div>
+  </div>
+
+  <h2 id="contact">Contact</h2>
+  <!-- BOOKING LINK: when the booking page exists, add the link here and keep LinkedIn as a second option -->
+  <p class="center">If you want to be a guest, send me a message on <a href="https://www.linkedin.com/in/arbab-arshad/">LinkedIn</a>.</p>
+
+</main>
+
+<footer>
+  <div class="wrap">A personal project. Views are my own, not my employer's.</div>
+</footer>
+
+</body>
+</html>

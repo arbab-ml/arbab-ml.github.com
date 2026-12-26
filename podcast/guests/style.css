@@ -50,7 +50,10 @@ h3 { font-weight: 700; font-size: clamp(22px, 2.6vw, 32px); line-height: 1.2; le
 .film { padding: 72px var(--edge) 0; display: grid; gap: 22px; }
 .film video { width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; background: #000; display: block; }
 .film .intro { color: var(--thread); margin-top: 10px; max-width: 34em; }
-.chapters summary { font-weight: 600; cursor: pointer; padding: 10px 0; }
+.chapters summary { font-weight: 600; cursor: pointer; padding: 10px 0; list-style: none; }
+.chapters summary::-webkit-details-marker { display: none; }
+.chapters summary::after { content: ""; display: inline-block; width: 8px; height: 8px; margin: 0 0 4px 10px; border: solid var(--yellow); border-width: 0 2.5px 2.5px 0; rotate: 45deg; }
+.chapters[open] summary::after { rotate: 225deg; margin-bottom: -1px; }
 .chapters ol { max-height: 340px; overflow-y: auto; }
 .chapters button { display: grid; grid-template-columns: 4.4em 1fr; width: 100%; text-align: left; padding: 8px 0; border-top: 1px solid var(--cloth); }
 .chapters button span { color: var(--yellow); font-variant-numeric: tabular-nums; }

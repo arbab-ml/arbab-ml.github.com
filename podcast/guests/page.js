@@ -10,7 +10,7 @@ $("#episodes").innerHTML = EPISODES.map((ep, e) => `
       ${ep.clips.map((clip) => `
         <div class="clip">
           <button class="frame" type="button" aria-label="Play with sound: ${clip.title}">
-            <video src="${url(ep.media + clip.file)}" poster="${url(ep.media + clip.poster)}" muted playsinline preload="none"></video>
+            <video data-src="${url(ep.media + clip.file)}" poster="${url(ep.media + clip.poster)}" muted playsinline preload="none"></video>
             <span class="hint">Tap for sound</span>
             <span class="meter"><i></i></span>
           </button>
@@ -54,14 +54,20 @@ function hint(clip) {
   const video = $("video", clip);
   $(".hint", clip).textContent = video.paused ? "Play" : video.muted ? "Tap for sound" : "Pause";
 }
+// A paused clip keeps its download open, and after a few clips the next one cannot load. So let go of a clip that was left.
+function release(clip) {
+  const video = $("video", clip);
+  video.pause();
+  video.removeAttribute("src");
+  video.load();
+  clip.classList.remove("on");
+}
 function play(clip) {
-  if (current && current !== clip) {
-    $("video", current).pause();
-    current.classList.remove("on");
-  }
+  if (current && current !== clip) release(current);
   current = clip;
   clip.classList.add("on");
   const video = $("video", clip);
+  if (!video.hasAttribute("src")) video.src = video.dataset.src;
   video.muted = !sound;
   video.play().catch((error) => {
     if (error.name !== "NotAllowedError") return; // the person already moved on to another clip
@@ -105,7 +111,7 @@ clips.forEach((clip, i) => {
 /* Full episode */
 $$(".film").forEach((film) => {
   const video = $("video", film);
-  video.addEventListener("play", () => { if (current) $("video", current).pause(); });
+  video.addEventListener("play", () => { if (current) release(current); });
   $$("[data-time]", film).forEach((button) => button.addEventListener("click", () => {
     video.currentTime = Number(button.dataset.time);
     video.play();

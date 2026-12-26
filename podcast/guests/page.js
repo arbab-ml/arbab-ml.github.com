@@ -63,7 +63,8 @@ function play(clip) {
   clip.classList.add("on");
   const video = $("video", clip);
   video.muted = !sound;
-  video.play().catch(() => {
+  video.play().catch((error) => {
+    if (error.name !== "NotAllowedError") return; // the person already moved on to another clip
     video.muted = true;
     video.play().catch(() => {});
   });

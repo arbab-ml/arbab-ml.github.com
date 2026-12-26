@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>With Arbab</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23ffd92e'/><path d='M16 7v18M7 16h18' stroke='%23171b2e' stroke-width='4' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <span class="name">With Arbab</span>
+  <button class="ask" type="button">Be a guest</button>
+</header>
+<main>
+  <h1>Long talks with people who have <mark>a good story</mark>.</h1>
+  <div id="episodes"></div>
+  <section class="guest" id="guest">
+    <div>
+      <h2>Come and tell yours.</h2>
+      <p>I am Arbab, an engineer in Palo Alto. I like to talk with people who think deeply about their work and life.</p>
+      <p class="go"><a class="button" href="https://arbabarshad.com/podcast/book/">Pick a recording time</a>
+      <a href="mailto:podcast@arbabarshad.com">Or email me a question</a></p>
+    </div>
+    <ul>
+      <li><b>I ask you before I publish.</b> The episode stays private until then.</li>
+      <li><b>In person.</b> We sit down in my home studio in Palo Alto, on a weekend.</li>
+      <li><b>About an hour.</b> You bring yourself. Cameras and microphones are ready.</li>
+      <li><b>About you and your ideas.</b> We do not talk about company secrets.</li>
+    </ul>
+  </section>
+</main>
+<p class="locked" hidden>This page opens with a private link. If yours does not work, email <a href="mailto:podcast@arbabarshad.com">podcast@arbabarshad.com</a>.</p>
+<footer>A personal project. Views are my own.</footer>
+
+<dialog id="reader" aria-label="Story">
+  <div class="bar">
+    <span class="ticks" aria-hidden="true"></span>
+    <button class="sound" type="button"></button>
+    <button class="close" type="button">Close</button>
+  </div>
+  <div class="slides" tabindex="0"></div>
+  <button class="turn prev" type="button" aria-label="Previous slide">‹</button>
+  <button class="turn next" type="button" aria-label="Next slide">›</button>
+</dialog>
+<!-- One track for every carousel. To change it, replace music.mp3. -->
+<audio id="music" src="music.mp3" loop preload="none"></audio>
+<script>
+// Episodes, clips and pictures are not in this folder. They come from a private store that opens only with
+// the key after # in the link. On the Mac (localhost) they come from the folder itself.
+const STORE = "https://with-arbab-store.witharbab.workers.dev/";
+const base = location.hostname === "localhost" ? "" : `${STORE}${location.hash.slice(1)}/`;
+const load = (src) => new Promise((done, fail) => {
+  document.head.append(Object.assign(document.createElement("script"), { src, onload: done, onerror: fail }));
+});
+load(base + "content.js").then(() => load("page.js")).then(
+  () => document.body.classList.add("open"),
+  () => { document.querySelector(".locked").hidden = false; },
+);
+</script>
+</body>
+</html>
